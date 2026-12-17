@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Maybank SDB - Riwayat Antrian</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed": "#ffe16d",
+              "on-error-container": "#93000a",
+              "on-primary-fixed": "#221b00",
+              "secondary-container": "#e4e2e1",
+              "surface-dim": "#dadada",
+              "tertiary-fixed": "#79f5ff",
+              "on-primary": "#ffffff",
+              surface: "#f9f9f9",
+              outline: "#7e775f",
+              background: "#f9f9f9",
+              "on-tertiary-container": "#006a70",
+              "secondary-fixed": "#e4e2e1",
+              "on-secondary-fixed": "#1b1c1c",
+              secondary: "#5f5e5e",
+              "outline-variant": "#d0c6ab",
+              "on-primary-fixed-variant": "#544600",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-surface": "#1a1c1c",
+              "surface-bright": "#f9f9f9",
+              primary: "#705d00",
+              error: "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "surface-tint": "#705d00",
+              "primary-fixed-dim": "#e9c400",
+              "secondary-fixed-dim": "#c8c6c6",
+              "surface-container-low": "#f3f3f3",
+              "on-tertiary-fixed-variant": "#004f54",
+              "surface-variant": "#e2e2e2",
+              "on-background": "#1a1c1c",
+              "on-secondary-container": "#656464",
+              "on-secondary-fixed-variant": "#474747",
+              "inverse-primary": "#e9c400",
+              "on-primary-container": "#705e00",
+              "surface-container": "#eeeeee",
+              "surface-container-highest": "#e2e2e2",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#f1f1f1",
+              "inverse-surface": "#2f3131",
+              "on-surface-variant": "#4d4732",
+              "on-tertiary-fixed": "#002022",
+              "tertiary-container": "#00f1ff",
+              tertiary: "#00696f",
+              "primary-container": "#ffd700",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#00dbe8",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(14px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              "fade-in-up": "fadeInUp 0.6s ease-out both",
+            },
+          },
+        },
+      };
+    </script>
+    <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {window.location.href = "login.html";}
+    </script>
+
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-[#F9F6E8] via-[#D4AF37] to-[#996515] min-h-screen text-slate-900 font-sans selection:bg-[#996515] selection:text-white flex flex-col justify-between"
+  >
+    <div class="w-full">
+        <button id="logout-btn" class="hidden md:flex items-center gap-1 text-neutral-500 hover:text-red-600 font-medium transition">
+            <span class="material-symbols-outlined text-base">logout</span>Keluar</button>
+
+      <nav
+        class="bg-[#FDFBF5]/70 dark:bg-neutral-900/70 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none w-full font-manrope antialiased tracking-tight"
+      >
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative">
+          <span
+            class="text-xl font-black text-neutral-900 dark:text-white uppercase tracking-widest border-t-4 border-yellow-400 pt-1"
+            >Maybank SDB</span
+          >
+          <div class="hidden md:flex gap-6 items-center">
+            <a
+              class="text-neutral-500 pb-1 hover:text-yellow-600 transition-colors duration-300 font-medium"
+              href="dashboard.html"
+              >Beranda</a
+            >
+            <a
+              class="text-yellow-700 border-b-2 border-yellow-600 pb-1 font-medium"
+              href="history.html"
+              >Riwayat</a
+            >
+          </div>
+          <!-- Hamburger Button for Mobile -->
+          <button id="mobile-menu-btn" class="md:hidden flex items-center text-neutral-900 dark:text-white focus:outline-none">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+          </button>
+          <button id="logout-mobile" class="text-red-600 font-medium pl-2 py-1 text-left">Keluar</button>
+          
+          <!-- Mobile Dropdown Menu Container -->
+          <div id="mobile-dropdown" class="hidden absolute top-full left-0 w-full bg-[#FDFBF5] dark:bg-neutral-900 border-b border-yellow-600/20 shadow-md flex flex-col px-6 py-4 gap-4 md:hidden z-50">
+            <a
+              class="text-neutral-500 dark:text-neutral-400 font-medium pl-2 py-1 hover:text-yellow-600"
+              href="dashboard.html"
+              >Beranda</a
+            >
+            <a
+              class="text-yellow-700 font-bold border-l-4 border-yellow-600 pl-2 py-1"
+              href="history.html"
+              >Riwayat</a
+            >
+          </div>
+        </div>
+      </nav>
+
+      <main class="max-w-7xl mx-auto px-6 py-8 pb-32 relative overflow-hidden">
+        <!-- DEKORASI LATAR: blob warna & ikon vault raksasa transparan -->
+        <div
+          class="absolute -top-10 -right-16 w-72 h-72 bg-yellow-300/40 rounded-full blur-3xl -z-10 pointer-events-none"
+        ></div>
+        <div
+          class="absolute top-52 -left-16 w-64 h-64 bg-amber-500/25 rounded-full blur-3xl -z-10 pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/4 w-56 h-56 bg-orange-300/20 rounded-full blur-3xl -z-10 pointer-events-none"
+        ></div>
+        <span
+          class="material-symbols-outlined absolute -top-6 right-0 text-[200px] text-white/20 -rotate-12 -z-10 pointer-events-none select-none hidden sm:block"
+          >lock</span
+        >
+
+        <div class="mb-10 relative animate-fade-in-up">
+          <div class="flex items-center gap-3 mb-2">
+            <span
+              class="material-symbols-outlined text-primary bg-primary-container/50 rounded-lg p-1.5 text-xl"
+              >history</span
+            >
+            <span
+              class="text-primary font-bold tracking-widest text-[10px] uppercase"
+              >Safe Deposit Box</span
+            >
+          </div>
+          <h1
+            class="text-4xl font-extrabold font-headline text-on-surface tracking-tight leading-tight"
+          >
+            Riwayat Antrian
+          </h1>
+          <p class="text-secondary mt-2 max-w-md">
+            Pantau status kunjungan dan jadwal pemesanan brankas Anda secara
+            dinamis.
+          </p>
+        </div>
+
+        <!-- KARTU STATISTIK REAL-TIME -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 animate-fade-in-up"
+        >
+          <div
+            class="bg-white/80 backdrop-blur-md rounded-2xl p-5 border border-neutral-200/60 shadow-sm flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-yellow-100 text-yellow-700 flex items-center justify-center shrink-0"
+            >
+              <span class="material-symbols-outlined">hourglass_top</span>
+            </div>
+            <div>
+              <p
+                id="stat-active-count"
+                class="text-2xl font-black font-headline text-on-surface leading-none"
+              >
+                0
+              </p>
+              <p
+                class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mt-1"
+              >
+                Antrian Aktif
+              </p>
+            </div>
+          </div>
+          <div
+            class="bg-white/80 backdrop-blur-md rounded-2xl p-5 border border-neutral-200/60 shadow-sm flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"
+            >
+              <span class="material-symbols-outlined">task_alt</span>
+            </div>
+            <div>
+              <p
+                id="stat-completed-count"
+                class="text-2xl font-black font-headline text-on-surface leading-none"
+              >
+                0
+              </p>
+              <p
+                class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mt-1"
+              >
+                Sudah Selesai
+              </p>
+            </div>
+          </div>
+          <div
+            class="bg-white/80 backdrop-blur-md rounded-2xl p-5 border border-neutral-200/60 shadow-sm flex items-center gap-4 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-primary-container/60 text-primary flex items-center justify-center shrink-0"
+            >
+              <span class="material-symbols-outlined">confirmation_number</span>
+            </div>
+            <div>
+              <p
+                id="stat-total-count"
+                class="text-2xl font-black font-headline text-on-surface leading-none"
+              >
+                0
+              </p>
+              <p
+                class="text-xs text-neutral-500 font-semibold uppercase tracking-wide mt-1"
+              >
+                Total Tercatat
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <!-- TABEL 1: TERBARU YANG BARU BOOKING -->
+          <div class="space-y-4 animate-fade-in-up">
+            <div class="flex items-center gap-2.5">
+              <h2
+                class="text-sm font-extrabold font-headline text-white bg-black/20 backdrop-blur-sm px-3 py-1.5 rounded-lg uppercase tracking-widest w-max shadow-sm flex items-center gap-1.5"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >pending_actions</span
+                >
+                Terbaru (Menunggu Antrian SDB)
+              </h2>
+              <span class="relative flex h-2.5 w-2.5">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                ></span>
+                <span
+                  class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"
+                ></span>
+              </span>
+              <span
+                class="text-[10px] font-bold uppercase tracking-widest text-emerald-700"
+                >Live</span
+              >
+            </div>
+            <div
+              class="overflow-x-auto bg-white/70 rounded-xl border border-neutral-200/60 shadow-sm backdrop-blur-md"
+            >
+              <!-- Menggunakan table-fixed agar pembagian proporsi kolom konsisten -->
+              <table class="w-full text-center border-collapse table-fixed min-w-[600px]">
+                <thead>
+                  <tr
+                    class="bg-neutral-50/80 border-b border-neutral-200 text-xs font-bold uppercase tracking-wider text-neutral-500"
+                  >
+                    <th class="p-4 text-center w-1/5">ID Tracking</th>
+                    <th class="p-4 text-center w-1/5">Nama</th>
+                    <th class="p-4 text-center w-1/5">No. Telepon</th>
+                    <th class="p-4 text-center w-1/5">Jadwal</th>
+                    <th class="p-4 text-center w-1/5">Status</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="dynamic-history-table"
+                  class="text-sm divide-y divide-neutral-100"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TABEL 2: KEGIATAN YANG SUDAH SELESAI SDB -->
+          <div class="space-y-4 pt-4 animate-fade-in-up">
+            <h2
+              class="text-sm font-extrabold font-headline text-white bg-black/20 backdrop-blur-sm px-3 py-1.5 rounded-lg uppercase tracking-widest w-max shadow-sm flex items-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-base"
+                >task_alt</span
+              >
+              Kegiatan SDB yang Sudah Selesai
+            </h2>
+            <div
+              class="overflow-x-auto bg-white/70 rounded-xl border border-neutral-200/60 shadow-sm backdrop-blur-md"
+            >
+              <!-- Menggunakan table-fixed dengan ukuran w-1/5 yang sama persis agar sejajar tegak lurus -->
+              <table class="w-full text-center border-collapse table-fixed min-w-[600px]">
+                <thead>
+                  <tr
+                    class="bg-neutral-50/80 border-b border-neutral-200 text-xs font-bold uppercase tracking-wider text-neutral-500"
+                  >
+                    <th class="p-4 text-center w-1/5">ID Tracking</th>
+                    <th class="p-4 text-center w-1/5">Nama</th>
+                    <th class="p-4 text-center w-1/5">No. Telepon</th>
+                    <th class="p-4 text-center w-1/5">Jadwal</th>
+                    <th class="p-4 text-center w-1/5">Status</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="completed-history-table"
+                  class="text-sm divide-y divide-neutral-100"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer
+      class="w-full bg-[#FDFBF5]/60 backdrop-blur-md border-t border-yellow-600/20 py-6 text-center text-xs font-semibold text-neutral-800 tracking-wider"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4"
+      >
+        <p>
+          © 2026 PT Bank Maybank Indonesia Tbk. All Rights Reserved. Made by PROUJI
+        </p>
+        <p class="font-headline text-[10px] uppercase text-neutral-500">
+          Sistem Layanan Manajemen Antrian Safe Deposit Box
+        </p>
+      </div>
+    </footer>
+
+        <!-- === TAMBAHAN: MODAL UNTUK CANCEL, RESCHEDULE, RE-BOOKING === -->
+    <div id="action-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] hidden">
+      <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
+        <h3 id="modal-action-title" class="text-xl font-bold font-headline text-neutral-900 mb-4"></h3>
+        <div id="modal-action-content" class="mb-5"></div>
+        <div class="flex justify-end gap-3">
+          <button id="modal-action-close" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors">Batal</button>
+          <button id="modal-action-confirm" class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors font-medium">Konfirmasi</button>
+        </div>
+      </div>
+    </div>
+    
+    <script src="script.js"></script>
+  </body>
+</html>

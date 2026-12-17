@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Maybank SDB - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#705d00",
+              "primary-container": "#ffd700",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              headline: ["Manrope"],
+            },
+          },
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-gradient-to-br from-[#F9F6E8] via-[#D4AF37] to-[#996515] min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white/90 backdrop-blur-md w-full max-w-md rounded-3xl shadow-2xl p-8 border border-white/40">
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span class="material-symbols-outlined text-primary text-3xl">lock</span>
+        </div>
+        <h1 class="text-2xl font-black font-headline text-neutral-900">Maybank SDB</h1>
+        <p class="text-neutral-500 text-sm mt-1">Sistem Reservasi Antrean</p>
+      </div>
+
+      <form id="login-form" class="space-y-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-neutral-600 mb-2">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username"
+            class="w-full px-4 py-3 rounded-xl bg-neutral-100 border border-transparent focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" required>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-neutral-600 mb-2">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password"
+            class="w-full px-4 py-3 rounded-xl bg-neutral-100 border border-transparent focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" required>
+        </div>
+
+        <p id="login-error" class="text-red-600 text-sm text-center hidden">Username atau password salah!</p>
+
+        <button type="submit"
+          class="w-full bg-primary-container hover:brightness-95 text-primary py-3.5 rounded-xl font-bold font-headline transition-all shadow-lg active:scale-95">
+          Masuk
+        </button>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
